@@ -56,7 +56,7 @@ Butuh koneksi internet untuk memuat jQuery dan font Google Fonts.
 ## Tautan
 - Repository GitHub: `https://github.com/MuhamadDedeAtang/RuangTemu-.git`
 - Website (GitHub Pages): `https://muhamaddedeatang.github.io/RuangTemu-/`
-- Video tutorial: `https://youtu.be/0LcIg79M8pQ`
+- Video tutorial: https://youtu.be/0LcIg79M8pQ
 
 ## Screenshot
 | Desktop | Smartphone |
