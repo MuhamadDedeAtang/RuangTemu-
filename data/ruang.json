@@ -1,0 +1,87 @@
+{
+  "ruang": [
+    {
+      "id": "R01",
+      "nama": "Cempaka",
+      "kapasitas": 6,
+      "lantai": 1,
+      "fasilitas": [
+        "TV",
+        "Wi-Fi",
+        "Papan Tulis",
+        "AC"
+      ],
+      "foto": "assets/img/cempaka.png"
+    },
+    {
+      "id": "R02",
+      "nama": "Melati",
+      "kapasitas": 10,
+      "lantai": 1,
+      "fasilitas": [
+        "Proyektor",
+        "Wi-Fi",
+        "Papan Tulis",
+        "AC"
+      ],
+      "foto": "assets/img/melati.png"
+    },
+    {
+      "id": "R03",
+      "nama": "Anggrek",
+      "kapasitas": 20,
+      "lantai": 2,
+      "fasilitas": [
+        "Proyektor",
+        "Sound System",
+        "Wi-Fi",
+        "AC"
+      ],
+      "foto": "assets/img/anggrek.png"
+    },
+    {
+      "id": "R04",
+      "nama": "Kenanga",
+      "kapasitas": 40,
+      "lantai": 3,
+      "fasilitas": [
+        "Dua Proyektor",
+        "Mikrofon",
+        "Sound System",
+        "Wi-Fi",
+        "AC"
+      ],
+      "foto": "assets/img/kenanga.png"
+    }
+  ],
+  "jadwalContoh": [
+    {
+      "ruangId": "R03",
+      "offsetHari": 0,
+      "mulai": "09:00",
+      "selesai": "11:00",
+      "kegiatan": "Rapat Himpunan"
+    },
+    {
+      "ruangId": "R01",
+      "offsetHari": 0,
+      "mulai": "14:00",
+      "selesai": "16:00",
+      "kegiatan": "Diskusi Skripsi"
+    },
+    {
+      "ruangId": "R02",
+      "offsetHari": 1,
+      "mulai": "13:00",
+      "selesai": "15:00",
+      "kegiatan": "Rapat Dosen"
+    },
+    {
+      "ruangId": "R04",
+      "offsetHari": 2,
+      "mulai": "08:00",
+      "selesai": "12:00",
+      "kegiatan": "Seminar Program Studi"
+    }
+  ]
+}

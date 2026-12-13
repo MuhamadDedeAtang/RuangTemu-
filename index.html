@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RuangTemu: lihat ruang meeting, cek jadwal, dan pesan tanpa bentrok.">
+<title>RuangTemu - Booking Ruang Meeting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="lompat" href="#ruang">Lewati ke daftar ruang</a>
+
+<div class="latar" aria-hidden="true">
+  <div class="orb o1" data-speed=".12"></div>
+  <div class="orb o2" data-speed="-.1"></div>
+  <div class="orb o3" data-speed="-.18"></div>
+  <div class="orb o4" data-speed=".08"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<header>
+  <nav class="nav kaca" id="navbar" aria-label="Navigasi utama">
+    <a class="logo" href="#beranda">Ruang<span>Temu</span></a>
+    <ul class="menu" id="menu">
+      <li><a class="aktif" href="#beranda">Beranda</a></li>
+      <li><a href="#ruang">Ruang</a></li>
+      <li><a href="#jadwal">Jadwal</a></li>
+      <li><a href="#pemesanan">Pesan</a></li>
+      <li><a href="#daftar">Daftar</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <button type="button" class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="beranda" aria-labelledby="judul-beranda">
+    <div>
+      <h1 id="judul-beranda">Rapat lancar, <em>jadwal aman.</em></h1>
+      <p>Lihat ruang meeting beserta fasilitasnya, cek jam yang masih kosong, lalu pesan tanpa takut bentrok.</p>
+      <div class="aksi">
+        <a class="tombol utama" href="#pemesanan">Pesan Ruang</a>
+        <a class="tombol" href="#jadwal">Lihat Jadwal</a>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="panel kaca p1" data-float=".04">
+        <img src="assets/img/anggrek.png" alt="Ilustrasi Ruang Anggrek dengan meja dan kursi rapat">
+        <strong>Ruang Anggrek</strong><small>20 orang, lantai 2</small>
+      </div>
+      <div class="panel kaca p2" data-float="-.1"><small>Hari ini</small><strong id="heroAgenda">Memuat jadwal...</strong></div>
+      <div class="panel kaca p3" data-float="-.06"><small>Anggrek tersedia</small><strong id="heroKosong">-</strong></div>
+    </div>
+  </section>
+
+  <section id="ruang" aria-labelledby="judul-ruang">
+    <h2 id="judul-ruang">Pilih ruang</h2>
+    <div class="kaca blok filter">
+      <div>
+        <label for="cari">Cari nama atau fasilitas</label>
+        <input type="search" id="cari" placeholder="Contoh: proyektor" autocomplete="off">
+      </div>
+      <div>
+        <label for="filterKapasitas">Kapasitas minimal</label>
+        <select id="filterKapasitas">
+          <option value="0">Semua kapasitas</option>
+          <option value="6">6 orang atau lebih</option>
+          <option value="10">10 orang atau lebih</option>
+          <option value="20">20 orang atau lebih</option>
+          <option value="40">40 orang atau lebih</option>
+        </select>
+      </div>
+    </div>
+    <div class="status" id="statusData" role="status" aria-live="polite">
+      <span id="teksStatus">Memuat data ruang...</span>
+      <button type="button" class="tombol kecil" id="cobaLagi" hidden>Coba lagi</button>
+    </div>
+    <div class="grid" id="kartu"></div>
+  </section>
+
+  <section id="jadwal" aria-labelledby="judul-jadwal">
+    <h2 id="judul-jadwal">Jadwal penggunaan</h2>
+    <div class="kaca blok">
+      <div class="form">
+        <div class="bidang">
+          <label for="jr">Ruang</label>
+          <select id="jr"></select>
+        </div>
+        <div class="bidang">
+          <label for="jt">Tanggal</label>
+          <input type="date" id="jt">
+        </div>
+      </div>
+      <p class="info" id="infoJadwal">Pilih ruang dan tanggal untuk melihat jam yang tersedia.</p>
+      <div class="slot" id="slot"></div>
+    </div>
+  </section>
+
+  <section id="pemesanan" aria-labelledby="judul-pesan">
+    <h2 id="judul-pesan">Formulir pemesanan</h2>
+    <form class="kaca blok form" id="formPesan" novalidate>
+      <div class="bidang">
+        <label for="nama">Nama pemesan <span class="wajib" aria-hidden="true">*</span></label>
+        <input id="nama" name="nama" type="text" placeholder="Nama lengkap" autocomplete="name" required>
+      </div>
+      <div class="bidang">
+        <label for="email">Email <span class="wajib" aria-hidden="true">*</span></label>
+        <input id="email" name="email" type="email" placeholder="nama@domain.com" autocomplete="email" required>
+      </div>
+      <div class="bidang">
+        <label for="telepon">Nomor telepon <span class="wajib" aria-hidden="true">*</span></label>
+        <input id="telepon" name="telepon" type="tel" placeholder="08xxxxxxxxxx" autocomplete="tel" required>
+      </div>
+      <div class="bidang">
+        <label for="ruangForm">Ruang <span class="wajib" aria-hidden="true">*</span></label>
+        <select id="ruangForm" name="ruang" required><option value="">Pilih ruang</option></select>
+        <p class="info" id="infoKapasitas"></p>
+      </div>
+      <div class="bidang">
+        <label for="tanggal">Tanggal <span class="wajib" aria-hidden="true">*</span></label>
+        <input id="tanggal" name="tanggal" type="date" required>
+      </div>
+      <div class="bidang">
+        <label for="peserta">Jumlah peserta <span class="wajib" aria-hidden="true">*</span></label>
+        <input id="peserta" name="peserta" type="number" min="2" inputmode="numeric" placeholder="Minimal 2" required>
+      </div>
+      <div class="bidang">
+        <label for="mulai">Jam mulai <span class="wajib" aria-hidden="true">*</span></label>
+        <select id="mulai" name="mulai" required></select>
+      </div>
+      <div class="bidang">
+        <label for="selesai">Jam selesai <span class="wajib" aria-hidden="true">*</span></label>
+        <select id="selesai" name="selesai" required></select>
+      </div>
+      <div class="bidang penuh">
+        <label for="keperluan">Keperluan <span class="wajib" aria-hidden="true">*</span></label>
+        <input id="keperluan" name="keperluan" type="text" placeholder="Contoh: Rapat koordinasi panitia" maxlength="200" required>
+        <p class="info" id="hitung">0/150 karakter</p>
+      </div>
+      <div class="bidang penuh">
+        <label for="catatan">Catatan (opsional)</label>
+        <textarea id="catatan" name="catatan" rows="3" placeholder="Permintaan khusus, misalnya tata letak kursi"></textarea>
+      </div>
+      <div class="penuh aksi">
+        <button type="submit" class="tombol utama">Kirim Pesanan</button>
+        <button type="reset" class="tombol" id="resetForm">Kosongkan</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="daftar" aria-labelledby="judul-daftar">
+    <h2 id="judul-daftar">Daftar pesanan</h2>
+    <div class="kaca blok">
+      <table id="tabelPesanan">
+        <caption class="sr">Daftar pesanan ruang meeting</caption>
+        <thead>
+          <tr><th scope="col">Kode</th><th scope="col">Nama</th><th scope="col">Ruang</th><th scope="col">Tanggal</th><th scope="col">Jam</th><th scope="col">Peserta</th><th scope="col">Aksi</th></tr>
+        </thead>
+        <tbody id="isiTabel"></tbody>
+      </table>
+      <p class="kosong" id="kosong">Belum ada pesanan.</p>
+    </div>
+  </section>
+
+  <section id="kontak" aria-labelledby="judul-kontak">
+    <h2 id="judul-kontak">Kontak</h2>
+    <div class="kaca blok">
+      <address>
+        Serang, Banten<br>
+        Email: muhamaddedeatang@gmail.com<br>
+        Telepon: 0899-2520-345
+      </address>
+    </div>
+  </section>
+</main>
+
+<footer>Muhamad Dede Atang, NIM 241091700024, 2026</footer>
+
+<div class="notifikasi" id="notifikasi" aria-live="polite"></div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
