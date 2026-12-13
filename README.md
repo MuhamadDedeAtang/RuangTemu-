@@ -54,16 +54,15 @@ AJAX tidak berjalan jika `index.html` dibuka dengan klik ganda (`file://`). Guna
 Butuh koneksi internet untuk memuat jQuery dan font Google Fonts.
 
 ## Tautan
-- Repository GitHub: `https://github.com/USERNAME/booking-ruang-meeting` *(ganti dengan tautan Anda)*
-- Website (GitHub Pages): `https://USERNAME.github.io/booking-ruang-meeting/` *(ganti dengan tautan Anda)*
-- Video tutorial: https://youtu.be/0LcIg79M8pQ
+- Repository GitHub: `https://github.com/MuhamadDedeAtang/RuangTemu-.git`
+- Website (GitHub Pages): `https://muhamaddedeatang.github.io/RuangTemu-/`
+- Video tutorial: `https://youtu.be/0LcIg79M8pQ`
 
 ## Screenshot
 | Desktop | Smartphone |
 |---|---|
 | ![Desktop](assets/screenshots/desktop.png) | ![Smartphone](assets/screenshots/mobile.png) |
 
-*(Simpan screenshot ke `assets/screenshots/` dengan nama di atas.)*
 
 ## Skenario Uji
 | Skenario | Hasil |
