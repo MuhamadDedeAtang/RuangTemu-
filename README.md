@@ -40,9 +40,6 @@ booking-ruang-meeting/
 ├── assets/
 │   ├── img/            
 │   └── screenshots/    
-└── docs/
-    ├── prd.md
-    └── design.md
 ```
 
 ## Cara Menjalankan
